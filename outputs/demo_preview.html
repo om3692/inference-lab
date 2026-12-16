@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>OmniContext — Verified Implementation Output Showcase</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #06080f;
+    --surface: rgba(16, 20, 34, 0.72);
+    --border: rgba(255, 255, 255, 0.09);
+    --text: #f4f6fb;
+    --sub: #98a3b8;
+    --indigo: #6366f1;
+    --cyan: #22d3ee;
+    --emerald: #10b981;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 32px 20px 64px;
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(ellipse 65% 45% at 15% -5%, rgba(99, 102, 241, 0.18), transparent 65%),
+      radial-gradient(ellipse 55% 40% at 88% 8%, rgba(34, 211, 238, 0.12), transparent 60%);
+    color: var(--text);
+  }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  .hero {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
+    padding: 20px 26px; border-radius: 18px; background: var(--surface);
+    border: 1px solid var(--border); backdrop-filter: blur(20px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+    margin-bottom: 24px;
+  }
+  .brand {
+    font-size: 1.6rem; font-weight: 700; letter-spacing: -0.03em;
+    background: linear-gradient(120deg, #fff 0%, #c7d2fe 45%, #67e8f9 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .sub { font-size: 0.84rem; color: var(--sub); margin-top: 4px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px;
+    border-radius: 999px; font-size: 0.76rem; color: #cbd5e1;
+    background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+  }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 10px var(--emerald); }
+  .card {
+    padding: 22px 24px; border-radius: 18px; background: var(--surface);
+    border: 1px solid var(--border); backdrop-filter: blur(18px);
+    margin-bottom: 20px; box-shadow: 0 14px 40px rgba(0,0,0,0.35);
+  }
+  .badge {
+    display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem;
+    font-weight: 600; padding: 3px 10px; border-radius: 6px; margin-bottom: 10px;
+    background: rgba(99, 102, 241, 0.22); color: #a5b4fc; border: 1px solid rgba(99, 102, 241, 0.4);
+  }
+  .prompt { font-size: 1.05rem; font-weight: 600; margin: 0 0 14px; color: #fff; }
+  .trace-step {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    padding: 10px 14px; border-radius: 11px; margin-bottom: 8px;
+    background: rgba(11, 15, 28, 0.8); border: 1px solid var(--border);
+    border-left: 3px solid var(--emerald);
+  }
+  .trace-title { font-size: 0.84rem; font-weight: 600; }
+  .trace-desc { font-size: 0.78rem; color: var(--sub); margin-top: 2px; }
+  .ms {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: #93c5fd;
+    background: rgba(59,130,246,0.14); border: 1px solid rgba(59,130,246,0.28);
+    padding: 3px 8px; border-radius: 999px; white-space: nowrap;
+  }
+  pre {
+    background: rgba(9, 12, 22, 0.92); border: 1px solid var(--border);
+    padding: 14px 16px; border-radius: 12px; overflow-x: auto;
+    font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: #67e8f9;
+  }
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.86rem; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+  th { color: #a5b4fc; font-weight: 600; background: rgba(99,102,241,0.08); }
+  .cite {
+    padding: 12px 14px; border-radius: 12px; margin-top: 12px;
+    background: rgba(11, 16, 30, 0.78); border: 1px solid var(--border);
+    border-left: 3px solid var(--cyan); font-size: 0.82rem; color: var(--sub);
+  }
+  .cite strong { color: #67e8f9; font-family: 'JetBrains Mono', monospace; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <div class="brand">OmniContext</div>
+      <div class="sub">Verified Implementation Output · Executed Directly Against Bundled SQLite DB &amp; Policy PDFs</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <span class="pill"><span class="dot"></span>5/5 Unit Tests Passed</span>
+      <span class="pill">3 Policy PDFs · 3 SQL Tables</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="badge">ROUTE · HYBRID (RAG → READ-ONLY SQL → SYNTHESIZER)</span>
+    <div class="prompt">Q1: "Which employees are eligible for the Tier 2 travel allowance based on November 2026 project hours?"</div>
+
+    <div class="trace-step"><div><div class="trace-title">1. Orchestrator Routed to HYBRID</div><div class="trace-desc">Query combines unstructured Tier 2 policy rules (PDF) with November 2026 employee hours (SQL).</div></div><span class="ms">184 ms</span></div>
+    <div class="trace-step"><div><div class="trace-title">2. Unstructured Policy Retrieval (ChromaDB)</div><div class="trace-desc">Retrieved Section 2 from travel_allowance_policy_2026.pdf via local BAAI/bge-small-en-v1.5 embeddings.</div></div><span class="ms">62 ms</span></div>
+    <div class="trace-step"><div><div class="trace-title">3. Policy-Grounded Text-to-SQL Synthesis &amp; Read-Only Execution</div><div class="trace-desc">Translated L4/L5 + &gt;=165 hours + 3 approved departments into sanitized SQLite SELECT query. Returned 4 rows.</div></div><span class="ms">310 ms</span></div>
+
+    <pre>SELECT e.full_name, e.department, e.role_level, p.hours_logged
+FROM employees e
+JOIN project_hours p ON e.emp_id = p.emp_id
+WHERE p.billing_month = '2026-11'
+  AND e.role_level IN ('L4', 'L5')
+  AND p.hours_logged >= 165
+  AND e.department IN ('AI Engineering', 'Enterprise Consulting', 'Security & Compliance')
+ORDER BY p.hours_logged DESC</pre>
+
+    <table>
+      <thead><tr><th>full_name</th><th>department</th><th>role_level</th><th>hours_logged</th></tr></thead>
+      <tbody><tr><td>Jonas Hoffmann</td><td>Enterprise Consulting</td><td>L5</td><td>182.0</td></tr><tr><td>Tobias Braun</td><td>Security & Compliance</td><td>L4</td><td>176.0</td></tr><tr><td>Aarav Deshmukh</td><td>AI Engineering</td><td>L4</td><td>172.0</td></tr><tr><td>Elena Weber</td><td>AI Engineering</td><td>L5</td><td>168.5</td></tr></tbody>
+    </table>
+
+    <div class="cite">
+      <strong>travel_allowance_policy_2026.pdf · Section 2</strong><br/>
+      To qualify for the Tier 2 Travel Allowance (EUR 900/month), an employee must hold role level L4 or L5, log at least 165 project hours in the target billing month (2026-11), and belong to AI Engineering, Enterprise Consulting, or Security &amp; Compliance.
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="badge">ROUTE · HYBRID COMPLIANCE AUDIT</span>
+    <div class="prompt">Q2: "Which pending expense claims require VP sign-off or violate the Home Office stipend policy?"</div>
+    <pre>SELECT e.full_name, e.remote_status, c.category, c.amount_eur, c.status
+FROM expense_claims c
+JOIN employees e ON c.emp_id = e.emp_id
+WHERE c.status = 'Pending'
+  AND (
+      (c.category = 'Travel' AND c.amount_eur > 1200)
+      OR (c.category = 'Home Office' AND e.remote_status = 'Remote' AND c.amount_eur > 600)
+      OR (c.category = 'Home Office' AND e.remote_status = 'Hybrid' AND c.amount_eur > 300)
+  )
+ORDER BY c.amount_eur DESC</pre>
+    <table>
+      <thead><tr><th>full_name</th><th>remote_status</th><th>category</th><th>amount_eur</th><th>status</th></tr></thead>
+      <tbody><tr><td>Jonas Hoffmann</td><td>Hybrid</td><td>Travel</td><td>1380.0</td><td>Pending</td></tr><tr><td>Meera Nair</td><td>Remote</td><td>Home Office</td><td>650.0</td><td>Pending</td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <span class="badge">ROUTE · SQL ANALYTICS</span>
+    <div class="prompt">Q3: "Rank each department by total project hours and overtime hours logged in 2026-11."</div>
+    <pre>SELECT e.department,
+       ROUND(SUM(p.hours_logged), 1) AS total_hours,
+       ROUND(SUM(p.overtime_hours), 1) AS total_overtime
+FROM employees e
+JOIN project_hours p ON e.emp_id = p.emp_id
+WHERE p.billing_month = '2026-11'
+GROUP BY e.department
+ORDER BY total_hours DESC</pre>
+    <table>
+      <thead><tr><th>department</th><th>total_hours</th><th>total_overtime</th></tr></thead>
+      <tbody><tr><td>AI Engineering</td><td>340.5</td><td>20.5</td></tr><tr><td>Enterprise Consulting</td><td>330.0</td><td>22.0</td></tr><tr><td>Data Science</td><td>325.0</td><td>5.0</td></tr><tr><td>Security & Compliance</td><td>176.0</td><td>16.0</td></tr><tr><td>Platform Ops</td><td>155.0</td><td>0.0</td></tr></tbody>
+    </table>
+  </div>
+</div>
+</body>
+</html>

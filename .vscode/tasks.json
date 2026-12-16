@@ -1,0 +1,62 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "OmniContext: Setup & Install Dependencies",
+      "type": "shell",
+      "windows": {
+        "command": "python -m venv .venv; .\\.venv\\Scripts\\python.exe -m pip install --upgrade pip; .\\.venv\\Scripts\\python.exe -m pip install -r requirements.txt"
+      },
+      "linux": {
+        "command": "python3 -m venv .venv && ./.venv/bin/pip install --upgrade pip && ./.venv/bin/pip install -r requirements.txt"
+      },
+      "osx": {
+        "command": "python3 -m venv .venv && ./.venv/bin/pip install --upgrade pip && ./.venv/bin/pip install -r requirements.txt"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "OmniContext: Launch App (Backend + UI)",
+      "type": "shell",
+      "windows": {
+        "command": "powershell -ExecutionPolicy Bypass -File .\\start_local.ps1"
+      },
+      "linux": {
+        "command": "bash ./start_local.sh"
+      },
+      "osx": {
+        "command": "bash ./start_local.sh"
+      },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "OmniContext: Run Core Unit Tests",
+      "type": "shell",
+      "windows": {
+        "command": ".\\.venv\\Scripts\\python.exe -m unittest discover -s tests -v"
+      },
+      "linux": {
+        "command": "./.venv/bin/python -m unittest discover -s tests -v"
+      },
+      "osx": {
+        "command": "./.venv/bin/python -m unittest discover -s tests -v"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "OmniContext: Run 12-Query Evaluation Benchmark",
+      "type": "shell",
+      "windows": {
+        "command": ".\\.venv\\Scripts\\python.exe scripts/evaluate_system.py"
+      },
+      "linux": {
+        "command": "./.venv/bin/python scripts/evaluate_system.py"
+      },
+      "osx": {
+        "command": "./.venv/bin/python scripts/evaluate_system.py"
+      },
+      "problemMatcher": []
+    }
+  ]
+}

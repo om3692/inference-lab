@@ -1,0 +1,21 @@
+# Secrets & local virtual environments
+.env
+.venv/
+venv/
+env/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+
+# Local vector index (auto-rebuilt from data/pdfs on first query)
+data/chroma_db/
+
+# OS & editor noise
+.DS_Store
+Thumbs.db
+.idea/
+*.log

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070a14"/>
+      <stop offset="100%" stop-color="#0f1526"/>
+    </linearGradient>
+    <linearGradient id="indigoGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0.14"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#818cf8"/>
+    </marker>
+    <marker id="arrowWarn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="430" rx="18" fill="url(#bg)" stroke="#1e293b" stroke-width="1.5"/>
+
+  <text x="36" y="42" fill="#f8fafc" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="700">OmniContext Multi-Agent Hybrid RAG &amp; SQL Architecture</text>
+  <text x="36" y="64" fill="#94a3b8" font-family="Inter, Segoe UI, sans-serif" font-size="12">Stateful LangGraph Orchestration · Local BGE Embeddings · Read-Only SQLite Sandbox · Live WebSocket Trace</text>
+
+  <!-- UI Box -->
+  <rect x="36" y="102" width="205" height="92" rx="12" fill="url(#indigoGrad)" stroke="#6366f1" stroke-opacity="0.6" stroke-width="1.5"/>
+  <text x="54" y="132" fill="#e0e7ff" font-family="Inter, sans-serif" font-size="14" font-weight="700">Glassmorphic UI</text>
+  <text x="54" y="152" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11.5">Streamlit + Custom CSS</text>
+  <text x="54" y="170" fill="#67e8f9" font-family="JetBrains Mono, monospace" font-size="10.5">Live Reasoning Trace</text>
+
+  <!-- FastAPI / Router Box -->
+  <rect x="292" y="102" width="215" height="92" rx="12" fill="#11182c" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.5"/>
+  <text x="310" y="132" fill="#f8fafc" font-family="Inter, sans-serif" font-size="14" font-weight="700">FastAPI + Router Node</text>
+  <text x="310" y="152" fill="#94a3b8" font-family="Inter, sans-serif" font-size="11.5">LangGraph TypedDict State</text>
+  <text x="310" y="170" fill="#a5b4fc" font-family="JetBrains Mono, monospace" font-size="10.5">HYBRID | RAG | SQL | GEN</text>
+
+  <!-- RAG Node -->
+  <rect x="562" y="88" width="360" height="78" rx="12" fill="#10192b" stroke="#22d3ee" stroke-opacity="0.55" stroke-width="1.5"/>
+  <text x="580" y="116" fill="#ecfeff" font-family="Inter, sans-serif" font-size="13.5" font-weight="700">1. Unstructured Policy Node (RAG)</text>
+  <text x="580" y="136" fill="#94a3b8" font-family="Inter, sans-serif" font-size="11.5">LlamaIndex + ChromaDB + BAAI/bge-small-en-v1.5</text>
+  <text x="580" y="153" fill="#67e8f9" font-family="JetBrains Mono, monospace" font-size="10.5">Injects extracted policy rules into SQL Gen</text>
+
+  <!-- SQL Gen + Exec Node -->
+  <rect x="562" y="196" width="360" height="86" rx="12" fill="#0f1c24" stroke="#10b981" stroke-opacity="0.6" stroke-width="1.5"/>
+  <text x="580" y="224" fill="#ecfdf5" font-family="Inter, sans-serif" font-size="13.5" font-weight="700">2. Policy-Grounded Text-to-SQL Node</text>
+  <text x="580" y="244" fill="#94a3b8" font-family="Inter, sans-serif" font-size="11.5">Regex DDL/DML Guard + SQLite URI (?mode=ro)</text>
+  <text x="580" y="263" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="10.5">Zero-mutation execution · max 100 rows</text>
+
+  <!-- SQL Self-Correction Node -->
+  <rect x="562" y="316" width="360" height="72" rx="12" fill="#1e1712" stroke="#f59e0b" stroke-opacity="0.65" stroke-width="1.5"/>
+  <text x="580" y="344" fill="#fef3c7" font-family="Inter, sans-serif" font-size="13.5" font-weight="700">3. Autonomous SQL Self-Correction Loop</text>
+  <text x="580" y="364" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11.5">Catches SQLite errors &amp; rewrites query (up to 3x)</text>
+
+  <!-- Synthesizer Box -->
+  <rect x="292" y="268" width="215" height="92" rx="12" fill="#13162d" stroke="#818cf8" stroke-opacity="0.65" stroke-width="1.5"/>
+  <text x="310" y="298" fill="#f8fafc" font-family="Inter, sans-serif" font-size="14" font-weight="700">4. Synthesizer Node</text>
+  <text x="310" y="318" fill="#94a3b8" font-family="Inter, sans-serif" font-size="11.5">Groq Llama 3.3 70B + Tenacity</text>
+  <text x="310" y="336" fill="#c7d2fe" font-family="JetBrains Mono, monospace" font-size="10.5">Citations + Verified Tables</text>
+
+  <!-- Connectors -->
+  <line x1="241" y1="148" x2="288" y2="148" stroke="#818cf8" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="507" y1="128" x2="558" y2="128" stroke="#818cf8" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="507" y1="168" x2="558" y2="225" stroke="#818cf8" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="742" y1="166" x2="742" y2="192" stroke="#818cf8" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="705" y1="282" x2="705" y2="312" stroke="#f59e0b" stroke-width="2" marker-end="url(#arrowWarn)"/>
+  <line x1="775" y1="316" x2="775" y2="286" stroke="#f59e0b" stroke-width="2" marker-end="url(#arrowWarn)"/>
+  <line x1="562" y1="250" x2="511" y2="305" stroke="#818cf8" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M 292 314 L 138 314 L 138 198" fill="none" stroke="#818cf8" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="150" y="305" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10">WebSocket /ws/query</text>
+</svg>

@@ -1,0 +1,15 @@
+OmniContext Automated Verification Log
+======================================
+SQLite Database: data/omnicontext.db (tables: employees, expense_claims, project_hours)
+Policy PDFs: data_governance_gdpr_guideline.pdf, remote_work_stipend_policy.pdf, travel_allowance_policy_2026.pdf
+
+test_blocks_drop_and_multi_statement_injection (test_core.TestOmniContextCore) ... ok
+test_blocks_mutating_statements (test_core.TestOmniContextCore) ... ok
+test_seeded_database_and_pdfs_exist (test_core.TestOmniContextCore) ... ok
+test_sql_sanitizer_strips_markdown_fences (test_core.TestOmniContextCore) ... ok
+test_tier2_travel_allowance_hybrid_query (test_core.TestOmniContextCore) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.004s
+
+OK
